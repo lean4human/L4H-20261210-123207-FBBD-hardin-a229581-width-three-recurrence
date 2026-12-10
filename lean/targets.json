@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123207-FBBD-hardin-a229581-width-three-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, consider arrays of $n$ rows and $3$ columns with colors in $\\{0,1,2\\}$. With zero-based indices, the bonds join $(i,j)$ to $(i,j+1)$ when $0\\le i<n$ and $0\\le j<2$, and join $(i,j+1)$ to $(i+1,j)$ when $0\\le i<n-1$ and $0\\le j<2$. A defect is a bond whose two cells have the same color.\n\nCall an array normalized if, for each cell of color $c$, every color smaller than $c$ occurs in an earlier cell when read row by row from left to right. Let $a(n)$ be the number of normalized arrays with exactly one defect.\n\nDoes the following recurrence hold for every integer $n\\ge 3$?\n$$a(n)=12a(n-1)-36a(n-2).$$",
+          "title": "Hardin’s OEIS A229581 recurrence for width-3 one-defect colorings",
+          "value": "With the displayed counts $a(1)=2$ and $a(2)=28$, this recurrence determines the number of normalized one-defect colorings at every strip length."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑取值于 $\\{0,1,2\\}$ 的 $n$ 行 $3$ 列数组。行列从零开始编号。当 $0\\le i<n$、$0\\le j<2$ 时，$(i,j)$ 与 $(i,j+1)$ 之间有一条水平边。当 $0\\le i<n-1$、$0\\le j<2$ 时，$(i,j+1)$ 与 $(i+1,j)$ 之间有一条反对角边。若一条边的两个端点同色，就称这条边为一个缺陷。\n\n按从上到下逐行、每行从左到右的顺序读取数组。如果每个颜色为 $c$ 的格子之前都出现过所有小于 $c$ 的颜色，就称该数组是规范化的。令 $a(n)$ 为恰有一个缺陷的规范化数组数。\n\n下列递推式是否对每个整数 $n\\ge 3$ 都成立？\n$$a(n)=12a(n-1)-36a(n-2).$$",
+          "title": "Hardin 的 OEIS A229581 宽 3 单缺陷着色递推猜想",
+          "value": "结合条目列出的初值 $a(1)=2$ 和 $a(2)=28$，这条递推式可确定任意长度的条带上规范化单缺陷着色的数目。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229581, first FORMULA line (“Empirical: a(n) = 12*a(n-1) - 36*a(n-2).”). The entry name gives the coloring rule, OFFSET is 1,1, and the first listed terms are 2 and 28.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry is credited to R. H. Hardin and labels the recurrence empirical. TrureTuring issue #30580 fixes the starting index at 3. The cited TrureTuring theorem D5.S3.StatisticalMechanics.Potts.StripDefects.HardinA229581Strip.result proves the recurrence for the literal row-major normalized array count at every such index.",
+        "revision": "3edcc879b7c849a27292560fe3282cd2b3e44eb9",
+        "sha256": "149db205e8091cbdfc5a48691e4661e73a03f4078637ec732a592d93b1faebe2"
+      },
+      "state": "preparing",
+      "target_digest": "6166f8b5baffdb32a95b9852a2ba3d24660f1ccb7d4966953ac003bf027303aa"
+    }
+  }
 }
