@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single row is covered by the count, and each of the three indices in the recurrence is at least one.",
+      "clause": "array-domain",
+      "conclusion": "This is the finite universe that is filtered for normalization and the exact defect condition before taking cardinality.",
+      "definitions": "The factors Fin n and Fin 3 index rows and columns, and the codomain Fin 3 enumerates colors 0, 1 and 2.",
+      "dependencies": "The finite types and the enumeration of their function space come from Mathlib and the Lean standard library.",
+      "hypotheses": "The source sequence has positive row count and fixed width three. The count definition is used only at positive indices by the target.",
+      "nonvacuity": "For n = 1 the row 001 is a well-typed array, and it also passes the filters for normalization and one defect.",
+      "quantifiers": "At each allowed row count, the finite universe ranges over every assignment of a color to every cell.",
+      "scope_and_credit": "Hardin’s A229581 NAME specifies the dimensions and colors. Width three remains fixed throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail recursion stops after the final row. For n = 1 the horizontal bonds are the only bonds.",
+      "clause": "bond-families",
+      "conclusion": "The recursion adds the current row’s horizontal defects and the antidiagonal defects to its successor once per bond.",
+      "definitions": "The horizontal pair is (j,j+1) within one row. The antidiagonal pair is (j+1,j) from the earlier row to the next row.",
+      "dependencies": "The finite column-pair definitions are applied by hardin229581Defects and hardin229581TailDefects over the List.ofFn row list.",
+      "hypotheses": "Zero-based column indices have j = 0 or 1. The row list contains exactly the rows of the array in order.",
+      "nonvacuity": "For any positive row count every existing row contains both horizontal bonds, and at n = 3 two adjacent row pairs contribute.",
+      "quantifiers": "The two column pairs in Fin 2 are used in every row horizontally and in every consecutive row pair antidiagonally.",
+      "scope_and_credit": "Hardin’s NAME specifies horizontal and antidiagonal connections. The fixed archive lines 33–38 state the endpoint convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tail contributes zero and the final row still contributes its horizontal matches through the list recursion.",
+      "clause": "defect-definition",
+      "conclusion": "The bond count is the cardinality after filtering for equal colors. Summing these cardinalities gives the array defect count.",
+      "definitions": "The first coordinate of a column pair indexes r, the second indexes t, and the two Fin 3 color values are compared by equality.",
+      "dependencies": "The finite filter uses decidable equality of Fin 3 and cardinality. The local row recursion combines the two families.",
+      "hypotheses": "For horizontal bonds r and t are the same row. For an antidiagonal bond t is the next row after r.",
+      "nonvacuity": "In the one-row example 001, the left bond has equal colors and the right bond has different colors.",
+      "quantifiers": "For each chosen bond the equality of the two endpoint colors is evaluated separately before the selected bonds are counted.",
+      "scope_and_credit": "This implements the single mistake in Hardin’s NAME as a monochromatic bond, as clarified in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a positive-height normalized array has color zero. Color two may be absent, for example in the row 001.",
+      "clause": "normalization",
+      "conclusion": "The finite filter counts only arrays satisfying the condition that smaller colors have already appeared at every cell.",
+      "definitions": "The pullback through finProdFinEquiv compares cells by row-major rank 3i+j. Fin 3 supplies the order of colors.",
+      "dependencies": "hardin229581Normal supplies the Fin n × Fin 3 order and its finite decidability instance to the canonical predicate.",
+      "hypotheses": "The condition applies to occurrences of colors in the array and permits colors to be unused, subject to first-occurrence order.",
+      "nonvacuity": "The one-row array 001 admits a preceding zero for its only color-one cell and has exactly one monochromatic bond.",
+      "quantifiers": "For every cell i and every color b smaller than its color, the predicate requires an earlier cell j of color b.",
+      "scope_and_credit": "The row-major introduction order is stated in Hardin’s NAME and made explicit by the archive’s Statement echo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first defined value is at one row, where the cross-row contribution is zero. The recurrence also uses the two-row count.",
+      "clause": "literal-one-defect-count",
+      "conclusion": "The recurrence uses the resulting literal cardinalities at three successive heights, cast to the integers.",
+      "definitions": "The natural number a(n) is the cardinality of the finite filter for defect count exactly one and the normalization predicate.",
+      "dependencies": "The count uses the local bond and normalization definitions on the Finset enumeration of the entire array function space.",
+      "hypotheses": "A surviving array must satisfy the equality to one for the sum across both bond families and must be row-major normalized.",
+      "nonvacuity": "The source lists 2 and 28 as the first two counts, and its EXAMPLE gives admissible arrays with three rows.",
+      "quantifiers": "For each row count, every candidate assignment is tested by both conditions and contributes once when it passes them.",
+      "scope_and_credit": "The literal count is defined by Hardin’s A229581 NAME. The first two listed values are contextual data for the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the indices are 3, 2 and 1. At height two the source’s term a(n−2) would require index zero.",
+      "clause": "offset-and-integer-equality",
+      "conclusion": "The displayed formula is interpreted as integer equality with all three terms defined at their stated positive indices.",
+      "definitions": "The source offset fixes the first defined index at one. Cardinalities are coerced from naturals to integers before subtraction.",
+      "dependencies": "The reading combines the archived OEIS OFFSET 1,1, the registered starting index in issue #30580 and Lean integer casts.",
+      "hypotheses": "The index shift supplies all admissible indices without an additional assumption. The earliest usable height is three.",
+      "nonvacuity": "The quantifier includes m = 0 and the source’s values a(1) = 2, a(2) = 28 and a(3) = 264 are compatible with this first case.",
+      "quantifiers": "The substitution n = m+3 is a bijection from natural m to integers n ≥ 3, including the lower endpoint.",
+      "scope_and_credit": "Hardin’s formula line gives the equation without an explicit bound. The offset and the fixed archive justify starting at three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n = 3, which uses the first two source indices, and covers arbitrarily large n.",
+      "clause": "universal-recurrence",
+      "conclusion": "The target states the positive equation with coefficient 12 on the previous count and subtraction of 36 times the second previous count.",
+      "definitions": "The terms at n, n−1 and n−2 are the same literal normalized defect counts used in the source definition.",
+      "dependencies": "The target depends on Mathlib and the frozen literal count definitions. The fixed TrureTuring result is cited for the solution.",
+      "hypotheses": "The recurrence applies with all indices positive, with no assumption of recurrence validity or separate seed hypothesis.",
+      "nonvacuity": "Checking a listed example only illustrates the first instance. The statement itself ranges over the infinite admissible set.",
+      "quantifiers": "The single universal binder covers every admissible height through n = m+3, with the width fixed in the count.",
+      "scope_and_credit": "Hardin is credited for the empirical recurrence. TrureTuring proves this fixed proposition, and Barker’s formulas have a separate attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d07ffbc09c09bf5783a518c830d7918b379a5b1867f4b6aea7840beb8bd1f5b9",
+  "repository": "lean4human/L4H-20261210-123207-FBBD-hardin-a229581-width-three-recurrence",
+  "reviewer_operation": "site-review-bd7iISl7JtAU_2dmlbenm_JjIZ0HZjd_t-NAjQDRrfk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A229581 NAME fixes the dimensions, three colors, two bond families, exact defect budget and row-major introduction order. OFFSET 1,1 and the first FORMULA line give the first mathematically defined recurrence index and the two coefficients. These clauses are present in the frozen README and anchored in the literal finite count and the universally quantified integer equality in Target.lean. The entry separately labels the Barker formulas, and its A229586 cross-reference identifies the surrounding table. The review covers the complete first FORMULA assertion for column three.",
+  "source_digest": "149db205e8091cbdfc5a48691e4661e73a03f4078637ec732a592d93b1faebe2",
+  "target_id": "proposition"
+}
