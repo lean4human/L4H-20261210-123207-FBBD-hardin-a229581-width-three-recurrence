@@ -24,6 +24,30 @@
           "value": "结合条目列出的初值 $a(1)=2$ 和 $a(2)=28$，这条递推式可确定任意长度的条带上规范化单缺陷着色的数目。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 0 the three terms use heights 3, 2 and 1. A one-row strip has two horizontal bonds and no cross-row bonds. The final row never wraps around to the first.",
+        "correspondence": {
+          "conclusion": "The integer count at n equals twelve times the count at n−1 minus thirty-six times the count at n−2 for every admissible height.",
+          "correspondence": "Fin n × Fin 3 → Fin 3 supplies the arrays, the list of rows supplies adjacent row pairs, and the substitution n = m+3 makes the source quantifier exact.",
+          "definitions": "Arrays have n rows, three columns and colors 0 through 2. The finite filter combines the two specified bond families, one total monochromatic bond and row-major first-occurrence order.",
+          "hypotheses": "The count has positive height and fixed width and alphabet size three. For the recurrence all indices must be defined, which is equivalent to n ≥ 3 under offset one.",
+          "reviewer": "site-review-bd7iISl7JtAU_2dmlbenm_JjIZ0HZjd_t-NAjQDRrfk",
+          "scope": "This request covers A229581’s empirical recurrence for column three. The Barker formulas, other widths, and any A229586 whole-table problem have their own source coordinates.",
+          "source_statement": "OEIS A229581 NAME, OFFSET and the first FORMULA line give the literal normalized array count and the empirical recurrence. The fixed archive identifies the first applicable height as three."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own count and normalization. The fixed TrureTuring result is a separately credited solution used in the proposed Solution.lean.",
+        "domains": "Heights are positive integers in the source. Lean parametrizes admissible heights by natural m, uses finite natural cardinalities for the terms and takes their signed linear combination in ℤ.",
+        "evidence": {
+          "audit_sha256": "19c02e16c1c7b93f81c733e832666b864d8ad34eecfcba9c4d435c6daf351a0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d07ffbc09c09bf5783a518c830d7918b379a5b1867f4b6aea7840beb8bd1f5b9"
+        },
+        "nonvacuity": "An arbitrary natural m instantiates the proposition. The OEIS example at height three supplies actual arrays and its first three entries agree with the first recurrence instance.",
+        "preparer": "site-publication-3edcc879b7c849a27292560fe3282cd2b3e44eb9",
+        "reviewer": "site-review-bd7iISl7JtAU_2dmlbenm_JjIZ0HZjd_t-NAjQDRrfk",
+        "source_sha256": "149db205e8091cbdfc5a48691e4661e73a03f4078637ec732a592d93b1faebe2",
+        "target_digest": "6166f8b5baffdb32a95b9852a2ba3d24660f1ccb7d4966953ac003bf027303aa"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "3edcc879b7c849a27292560fe3282cd2b3e44eb9",
         "sha256": "149db205e8091cbdfc5a48691e4661e73a03f4078637ec732a592d93b1faebe2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6166f8b5baffdb32a95b9852a2ba3d24660f1ccb7d4966953ac003bf027303aa"
     }
   }
